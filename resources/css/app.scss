@@ -1,0 +1,120 @@
+.blog {
+    background: #fff;
+    color: #17241b;
+}
+
+.site-header {
+    border-color: #e7eee8 !important;
+}
+
+.site-brand,
+.site-link {
+    color: #17241b;
+
+    &:hover {
+        color: #19783b;
+    }
+}
+
+.site-brand {
+    &__mark {
+        display: grid;
+        width: 2.5rem;
+        height: 2.5rem;
+        place-items: center;
+        border-radius: .75rem;
+        background: #123d22;
+        color: #a3ffb5;
+        font-family: monospace;
+    }
+}
+
+.terminal-accent {
+    color: #19783b;
+}
+
+.eyebrow {
+    color: #19783b;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.editorial-title {
+    font-family: Georgia, serif;
+    letter-spacing: -.04em;
+}
+
+.feature-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 23rem;
+    background: linear-gradient(135deg, #102d1b, #1d6033);
+    color: #fff;
+
+    &::after {
+        position: absolute;
+        top: -8rem;
+        right: -7rem;
+        width: 23rem;
+        height: 23rem;
+        border: 1px solid rgba(163, 255, 181, .25);
+        border-radius: 50%;
+        box-shadow: 0 0 0 3rem rgba(163, 255, 181, .04), 0 0 0 6rem rgba(163, 255, 181, .04);
+        content: "";
+        pointer-events: none;
+    }
+
+    &__content {
+        position: relative;
+        z-index: 1;
+        max-width: 34rem;
+    }
+
+    &__label {
+        color: #b7ffc4;
+        letter-spacing: .1em;
+    }
+
+    &__description {
+        color: #d3ead7;
+    }
+}
+
+.article-card {
+    border: 1px solid #e4ece5;
+    transition: transform .2s ease, box-shadow .2s ease;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 1rem 2rem rgba(20, 66, 34, .08);
+    }
+
+    &__art {
+        height: 11rem;
+        background: linear-gradient(135deg, #d9f5dd, #a5dbb1);
+
+        &--alt {
+            background: linear-gradient(135deg, #e8f4e3, #bdd4b2);
+        }
+
+        &--dark {
+            background: linear-gradient(135deg, #1a4a2a, #4a8e59);
+        }
+    }
+}
+
+.newsletter {
+    background: #f0f8f0;
+}
+
+.site-footer {
+    border-color: #e4ece5 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .article-card {
+        transition: none;
+    }
+}

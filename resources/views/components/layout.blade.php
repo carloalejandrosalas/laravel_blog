@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laravel Blog</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    @vite('resources/css/app.scss')
+</head>
+
+<body class="blog d-flex flex-column min-vh-100">
+    <header class="site-header border-bottom">
+        <nav class="navbar navbar-expand-md container py-3" aria-label="Main navigation">
+            <a class="site-brand d-inline-flex align-items-center gap-2 text-decoration-none me-4" href="/">
+                <span class="site-brand__mark fw-bold" aria-hidden="true">&gt;_</span>
+                <span class="fw-bold fs-5">Laravel Blog<span class="terminal-accent">.</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-navigation"
+                aria-controls="main-navigation" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="main-navigation">
+                <div class="navbar-nav ms-auto align-items-md-center gap-md-4 pt-3 pt-md-0">
+                    <a class="nav-link site-link fw-semibold" href="/">Home</a>
+                    <a class="nav-link site-link fw-semibold" href="/#featured">Featured</a>
+                    <a class="nav-link site-link fw-semibold" href="/#articles">Articles</a>
+                    <a class="nav-link site-link fw-semibold" href="#newsletter">Newsletter</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow-1">
+        {{ $slot }}
+    </main>
+
+    <section id="newsletter" class="newsletter py-5">
+        <div class="container py-md-4">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <p class="eyebrow mb-2">A note from us</p>
+                    <h2 class="editorial-title display-6 mb-2">Good reads, straight to your inbox.</h2>
+                    <p class="text-body-secondary mb-0">Get a little inspiration delivered to your inbox.</p>
+                </div>
+                <div class="col-lg-5">
+                    <form id="newsletter-form">
+                        <label class="form-label fw-semibold small" for="newsletter-email">Email address</label>
+                        <div class="input-group">
+                            <input id="newsletter-email" type="email" class="form-control form-control-lg"
+                                placeholder="you@example.com" autocomplete="email" aria-describedby="newsletter-message" required>
+                            <button class="btn btn-success px-4" type="submit">Subscribe</button>
+                        </div>
+                        <p id="newsletter-message" class="small text-body-secondary mt-2 mb-0" role="status">
+                            Preview only: subscriptions are not saved yet.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="site-footer border-top d-flex flex-column flex-md-row justify-content-between gap-3 py-4">
+                <div>
+                    <span class="fw-bold">Laravel Blog<span class="terminal-accent">.</span></span>
+                    <span class="text-body-secondary small ms-2">Made for curious minds.</span>
+                </div>
+                <nav class="d-flex flex-wrap gap-4 small" aria-label="Footer navigation">
+                    <a class="site-link text-decoration-none" href="/">Home</a>
+                    <a class="site-link text-decoration-none" href="/#featured">Featured</a>
+                    <a class="site-link text-decoration-none" href="/#articles">Articles</a>
+                    <a class="site-link text-decoration-none" href="#newsletter">Newsletter</a>
+                </nav>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous">
+    </script>
+    <script>
+        document.getElementById('newsletter-form').addEventListener('submit', (event) => {
+            event.preventDefault();
+            document.getElementById('newsletter-message').textContent =
+                'This is a preview. Your subscription was not saved.';
+        });
+    </script>
+</body>
+
+</html>
