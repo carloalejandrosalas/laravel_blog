@@ -164,3 +164,10 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Run `vendor/bin/pest` to call the test runner directly. It accepts the same file path and `--filter=testName` arguments.
 
 </laravel-boost-guidelines>
+
+## Blog project context
+
+- The homepage is rendered by `HomeController` using `resources/views/pages/home.blade.php` and the shared `resources/views/components/layout.blade.php` component.
+- Featured articles and article cards are sample content, not connected to the post model or article pages. Newsletter signup is a UI preview; subscriptions are not saved or sent.
+- Bootstrap CSS and JavaScript are loaded from the CDN in the layout. Custom BEM-style Sass lives in `resources/css/app.scss` and is loaded after Bootstrap via Vite.
+- Use `pnpm run dev` for frontend development or `pnpm run build` for production assets. See `README.md` for setup and testing.
