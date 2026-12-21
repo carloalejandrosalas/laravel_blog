@@ -1,4 +1,4 @@
-<x-layout :title="$post->title">
+<x-layout title="{{ $post->title . ' | Laravel Blog' }}" :description="$post->sample_description">
     @php
         $tags = $post->tags;
 
