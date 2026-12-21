@@ -1,10 +1,11 @@
+@props(['title' => 'Laravel Blog'])
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laravel Blog</title>
+    <title>{{ $title }}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     @vite('resources/css/app.scss')
@@ -42,18 +43,19 @@
                 <div class="col-lg-7">
                     <p class="eyebrow mb-2">A note from us</p>
                     <h2 class="editorial-title display-6 mb-2">Good reads, straight to your inbox.</h2>
-                    <p class="text-body-secondary mb-0">Get a little inspiration delivered to your inbox.</p>
+                    <p class="text-body-secondary mb-0">Keep posted with our latest stories and updates.</p>
                 </div>
                 <div class="col-lg-5">
                     <form id="newsletter-form">
                         <label class="form-label fw-semibold small" for="newsletter-email">Email address</label>
                         <div class="input-group">
                             <input id="newsletter-email" type="email" class="form-control form-control-lg"
-                                placeholder="you@example.com" autocomplete="email" aria-describedby="newsletter-message" required>
+                                placeholder="you@example.com" autocomplete="email" aria-describedby="newsletter-message"
+                                required>
                             <button class="btn btn-success px-4" type="submit">Subscribe</button>
                         </div>
                         <p id="newsletter-message" class="small text-body-secondary mt-2 mb-0" role="status">
-                            Preview only: subscriptions are not saved yet.
+                            You won't regret subscribing 😉.
                         </p>
                     </form>
                 </div>

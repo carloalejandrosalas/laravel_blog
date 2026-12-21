@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Post;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -19,6 +20,14 @@ class PostFactory extends Factory
     {
         return [
             //
+            'image_url' => $this->faker->imageUrl(),
+            'title' => $this->faker->sentence(),
+            'content' => $this->faker->paragraph(),
+            'slug' => $this->faker->slug(),
+            'tags' => $this->faker->words(3),
+            'status' => $this->faker->randomElement(['draft', 'published']),
+            'sample_description' => $this->faker->sentence(),
+            'user_id' => User::factory(),
         ];
     }
 }

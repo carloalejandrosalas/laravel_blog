@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StorePostRequest;
 use App\Http\Requests\UpdatePostRequest;
 use App\Models\Post;
+use Illuminate\Support\Facades\DB;
+use Illuminate\View\View;
 
 class PostController extends Controller
 {
@@ -40,9 +42,9 @@ class PostController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Post $post)
+    public function show(Post $post): View
     {
-        return response()->json($post);
+        return view('pages.posts.show', ['post' => $post]);
     }
 
     /**
@@ -71,5 +73,20 @@ class PostController extends Controller
         $post->delete();
 
         return response()->json(['message' => 'Post deleted successfully.']);
+    }
+
+    public function makeItEditorsPick(Post $post)
+    {
+        DB::transaction(function () use ($post) {
+
+            // Unset the current editor's pick before setting the new one
+            Post::where('is_editors_pick', true)->update(['is_editors_pick' => false]);
+
+            // Make the selected post the new editor's pick.
+            $post->is_editors_pick = true;
+            $post->save();
+        });
+
+        return response()->json($post);
     }
 }

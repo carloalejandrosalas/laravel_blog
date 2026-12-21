@@ -22,7 +22,7 @@
         width: 2.5rem;
         height: 2.5rem;
         place-items: center;
-        border-radius: .75rem;
+        border-radius: 0.75rem;
         background: #123d22;
         color: #a3ffb5;
         font-family: monospace;
@@ -35,35 +35,33 @@
 
 .eyebrow {
     color: #19783b;
-    font-size: .75rem;
+    font-size: 0.75rem;
     font-weight: 700;
-    letter-spacing: .12em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
 }
 
 .editorial-title {
     font-family: Georgia, serif;
-    letter-spacing: -.04em;
+    letter-spacing: -0.04em;
 }
 
-.feature-card {
+.post-feature {
     position: relative;
+    isolation: isolate;
     overflow: hidden;
     min-height: 23rem;
     background: linear-gradient(135deg, #102d1b, #1d6033);
+    background-position: center;
+    background-size: cover;
     color: #fff;
 
-    &::after {
+    &::before {
         position: absolute;
-        top: -8rem;
-        right: -7rem;
-        width: 23rem;
-        height: 23rem;
-        border: 1px solid rgba(163, 255, 181, .25);
-        border-radius: 50%;
-        box-shadow: 0 0 0 3rem rgba(163, 255, 181, .04), 0 0 0 6rem rgba(163, 255, 181, .04);
+        z-index: -1;
+        inset: 0;
+        background: linear-gradient(0deg, rgba(10, 28, 16, 0.9), rgba(10, 28, 16, 0.12));
         content: "";
-        pointer-events: none;
     }
 
     &__content {
@@ -74,7 +72,16 @@
 
     &__label {
         color: #b7ffc4;
-        letter-spacing: .1em;
+        letter-spacing: 0.1em;
+    }
+
+    &__title {
+        color: inherit;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
     }
 
     &__description {
@@ -82,26 +89,77 @@
     }
 }
 
-.article-card {
+.post-card {
     border: 1px solid #e4ece5;
-    transition: transform .2s ease, box-shadow .2s ease;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
 
     &:hover {
         transform: translateY(-4px);
-        box-shadow: 0 1rem 2rem rgba(20, 66, 34, .08);
+        box-shadow: 0 1rem 2rem rgba(20, 66, 34, 0.08);
     }
 
-    &__art {
+    &__title {
+        font-family: Georgia, serif;
+        letter-spacing: -0.04em;
+
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    &__image {
         height: 11rem;
         background: linear-gradient(135deg, #d9f5dd, #a5dbb1);
+        background-position: center;
+        background-size: cover;
+    }
+}
 
-        &--alt {
-            background: linear-gradient(135deg, #e8f4e3, #bdd4b2);
-        }
+.post-page {
+    &__header,
+    &__body {
+        max-width: 48rem;
+    }
 
-        &--dark {
-            background: linear-gradient(135deg, #1a4a2a, #4a8e59);
-        }
+    &__title {
+        color: #17241b;
+    }
+
+    &__cover {
+        max-width: 72rem;
+        margin-inline: auto;
+        overflow: hidden;
+    }
+
+    &__image {
+        display: block;
+        width: 100%;
+        max-height: 36rem;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+    }
+
+    &__tag {
+        background: #f0f8f0;
+        color: #19783b;
+    }
+
+    &__description {
+        margin-bottom: 2rem;
+        color: #526357;
+        font-size: 1.25rem;
+        line-height: 1.6;
+    }
+
+    &__content {
+        color: #26382c;
+        font-size: 1.0625rem;
+        line-height: 1.85;
+        white-space: pre-line;
     }
 }
 
@@ -114,7 +172,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .article-card {
+    .post-card {
         transition: none;
     }
 }

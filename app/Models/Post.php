@@ -21,6 +21,7 @@ class Post extends Model
         'slug',
         'tags',
         'status',
+        'sample_description',
     ];
 
     protected $casts = [
@@ -30,4 +31,14 @@ class Post extends Model
     protected $dates = [
         'deleted_at',
     ];
+
+    public function visitors()
+    {
+        return $this->hasMany(VisitorPost::class, 'post_id');
+    }
+
+    public function likes()
+    {
+        return $this->hasMany(Like::class, 'post_id');
+    }
 }
