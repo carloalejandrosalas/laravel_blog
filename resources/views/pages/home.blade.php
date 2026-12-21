@@ -15,27 +15,25 @@
             <h2 id="featured-heading" class="visually-hidden">Featured articles</h2>
             <div class="row g-4">
                 <div class="col-lg-8">
-                    <article
-                        class="post-feature rounded-4 p-4 p-md-5 d-flex align-items-end h-100"
-                        style="background-image: url('{{ $latestPost->image_url }}')"
-                    >
+                    <article class="post-feature rounded-4 p-4 p-md-5 d-flex align-items-end h-100"
+                        style="background-image: url('{{ $latestPost ? $latestPost->image_url : '' }}')">
                         <div class="post-feature__content">
                             <p class="post-feature__label text-uppercase small fw-semibold mb-3">Latest story
                             </p>
-                            <a class="post-feature__title"
-                                href="{{ route('posts.show', $latestPost->slug) }}">
-                                <h3 class="editorial-title display-5 mb-3">{{ $latestPost->title }}</h3>
-
-                            </a>
-                            <p class="post-feature__description mb-0">{{ $latestPost->sample_description }}</p>
+                            @if ($latestPost)
+                                <a class="post-feature__title" href="{{ route('posts.show', $latestPost->slug) }}">
+                                    <h3 class="editorial-title display-5 mb-3">{{ $latestPost->title }}</h3>
+                                    <p class="post-feature__description mb-0">{{ $latestPost->sample_description }}</p>
+                                </a>
+                            @else
+                                <p class="post-feature__description mb-0">No latest story available.</p>
+                            @endif
                         </div>
                     </article>
                 </div>
                 <div class="col-lg-4">
-                    <article
-                        class="post-feature rounded-4 p-4 d-flex align-items-end h-100"
-                        style="background-image: url('{{ $editorsPick->image_url }}')"
-                    >
+                    <article class="post-feature rounded-4 p-4 d-flex align-items-end h-100"
+                        style="background-image: url('{{ $editorsPick->image_url }}')">
                         <div class="post-feature__content">
                             <p class="post-feature__label text-uppercase small fw-semibold mb-3">Editor's pick </p>
                             <a class="post-feature__title" href="{{ route('posts.show', $editorsPick->slug) }}">

@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\Post;
 use App\Models\User;
+use App\PostStatusEnum;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -25,7 +26,11 @@ class PostFactory extends Factory
             'content' => $this->faker->paragraph(),
             'slug' => $this->faker->slug(),
             'tags' => $this->faker->words(3),
-            'status' => $this->faker->randomElement(['draft', 'published']),
+            'status' => $this->faker->randomElement([
+                PostStatusEnum::DRAFT,
+                PostStatusEnum::PUBLISHED,
+                PostStatusEnum::ARCHIVED]
+            ),
             'sample_description' => $this->faker->sentence(),
             'user_id' => User::factory(),
         ];

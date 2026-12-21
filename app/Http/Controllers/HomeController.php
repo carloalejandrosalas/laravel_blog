@@ -3,25 +3,32 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
+use App\PostStatusEnum;
+use Illuminate\Support\Facades\Cache;
 
 class HomeController extends Controller
 {
     //
     public function index()
     {
-        $latestPost = Post::latest()->first();
+        $latestPost = Post::where('status', PostStatusEnum::PUBLISHED)->latest()->first();
 
-        $editorsPick = Post::where('is_editors_pick', true)->first();
+        $editorsPick = Post::where('editors_pick', true)->where('status', PostStatusEnum::PUBLISHED)->first();
 
         if (! $editorsPick) {
             $editorsPick = $latestPost;
         }
 
-        $topPosts = Post::withCount('visitors')->orderBy('visitors_count', 'desc')->get()->take(3);
+        $highlightedPostIds = Cache::remember('highlightedPostIds', 1800, function () {
+            $topPosts = Post::where('status', PostStatusEnum::PUBLISHED)->withCount('visitors')
+                ->orderBy('visitors_count', 'desc')->limit(3)->get();
+            $moreLikes = Post::where('status', PostStatusEnum::PUBLISHED)->withCount('likes')
+                ->orderBy('likes_count', 'desc')->limit(3)->get();
 
-        $moreLikes = Post::withCount('likes')->orderBy('likes_count', 'desc')->get()->take(3);
+            return collect([$topPosts, $moreLikes])->flatten()->pluck('id')->unique()->values()->all();
+        });
 
-        $highlightedPosts = collect([$topPosts, $moreLikes])->flatten()->unique('id');
+        $highlightedPosts = Post::whereIn('id', $highlightedPostIds)->get();
 
         return view('pages.home', compact('latestPost', 'editorsPick', 'highlightedPosts'));
     }
