@@ -33,7 +33,7 @@
                 </div>
             </div>
             <div>
-                <a class="text-black text-body-secondary" href="{{ route('login.show') }}">You already have an
+                <a class="text-black text-body-secondary" href="{{ route('login') }}">You already have an
                     account?
                     Login</a>
 

@@ -6,18 +6,33 @@ use App\Http\Requests\RegisterAccountRequest;
 use App\Models\User;
 use App\Models\VerifyEmailToken;
 use App\Notifications\VerifyEmail;
+use App\Notifications\VerifyYourNewEmail;
+use App\Services\VerifyTokenService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    //
+    /**
+     * Show the login form.
+     * GET /login
+     */
     public function showLoginForm()
     {
+        // Redirect authenticated users away to home page.
+        if (Auth::check()) {
+            return redirect('/');
+        }
+
+        // Show the login form to guests only.
         return view('pages.auth.login');
     }
 
+    /**
+     * Handle the login request.
+     * POST /login
+     */
     public function login()
     {
         Auth::attempt(request()->only('email', 'password'));
@@ -41,11 +56,19 @@ class AuthController extends Controller
         ]);
     }
 
+    /**
+     * Show the registration form.
+     * GET /register
+     */
     public function showRegisterForm()
     {
         return view('pages.auth.register');
     }
 
+    /**
+     * Handle the registration request.
+     * POST /register
+     */
     public function register(RegisterAccountRequest $request)
     {
         $data = $request->validated();
@@ -56,14 +79,10 @@ class AuthController extends Controller
             'password' => Hash::make($data['password']),
         ]);
 
-        $token = bin2hex(random_bytes(32));
+        $token = VerifyTokenService::generateToken();
 
         // Store the verification token in the database or cache
-        VerifyEmailToken::create([
-            'email' => $user->email,
-            'token' => $token,
-            'expires_at' => now()->addHours(24),
-        ]);
+        VerifyTokenService::enrollNewToken($user->email, $token);
 
         // Notify the user to verify their email address
         $user->notify(new VerifyEmail($token));
@@ -73,6 +92,10 @@ class AuthController extends Controller
             ->with('status', 'Account created successfully. Please verify your email before logging in.');
     }
 
+    /**
+     * Verify the user's email address.
+     * GET /email/verify
+     */
     public function verifyEmail(Request $request)
     {
         $token = $request->query('token');
@@ -98,6 +121,85 @@ class AuthController extends Controller
         return redirect('/login')->with('status', 'Email verified successfully. You can now log in.');
     }
 
+    /**
+     * Show the user's profile page.
+     * GET /profile
+     */
+    public function profile()
+    {
+        return view('auth.profile');
+    }
+
+    /**
+     * Update the authenticated user's profile information.
+     * PUT /profile
+     * Requires authentication.
+     */
+    public function updateProfile(Request $request)
+    {
+        $user = Auth::user();
+
+        $data = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|string|email|max:255|unique:users,email,'.$user->id,
+        ]);
+
+        // Append the new name to the user model.
+        $user->name = $data['name'];
+
+        // Return to profile with email verification message if email changes.
+        if ($user->email !== $data['email']) {
+            $user->email = $data['email'];
+            $user->email_verified_at = null;
+
+            $token = VerifyTokenService::generateToken();
+
+            VerifyTokenService::enrollNewToken($data['email'], $token);
+
+            $user->notify(new VerifyYourNewEmail($token));
+
+            // If all went well, save the user and return with status message.
+            $user->save();
+
+            return back()->with('status-profile', 'Profile updated successfully. Please verify your new email address.');
+        }
+
+        $user->save();
+
+        return back()->with('status-profile', 'Profile updated successfully.');
+    }
+
+    /**
+     * Change the authenticated user's password.
+     * PUT /profile/password
+     * Requires authentication.
+     */
+    public function changePassword(Request $request)
+    {
+        $user = Auth::user();
+
+        $data = $request->validate([
+            'current_password' => 'required|string',
+            'password' => 'required|string|min:8|confirmed',
+        ]);
+
+        if (! Hash::check($data['current_password'], $user->password)) {
+            return back()->withErrors([
+                'current_password' => 'Current password is incorrect.',
+            ]);
+        }
+
+        $user->password = Hash::make($data['password']);
+        $user->save();
+
+        return back()->with('status-password-change', 'Password changed successfully.');
+    }
+
+    /**
+     * Log out the authenticated user.
+     * POST /logout
+     * Requires authentication.
+     */
     public function logout()
     {
         Auth::logout();

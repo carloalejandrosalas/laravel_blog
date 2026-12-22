@@ -10,6 +10,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     @vite('resources/css/app.scss')
+    <script src="https://unpkg.com/feather-icons"></script>
 </head>
 
 <body class="blog d-flex flex-column min-vh-100">
@@ -37,7 +38,7 @@
                             </button>
                             <ul class="dropdown-menu">
                                 <li><a class="dropdown-item dropdown-item-" href="#">Settings</a></li>
-                                <li><a class="dropdown-item dropdown-item-" href="#">Profile</a></li>
+                                <li><a class="dropdown-item dropdown-item-" href="{{ route('profile') }}">Profile</a></li>
                                 <li><a class="dropdown-item dropdown-item-" href="#">Bookmarks</a></li>
                                 <li>
                                     <hr class="dropdown-divider">
@@ -47,7 +48,7 @@
                         </li>
                     @endauth
                     @guest
-                        <a class="nav-link site-link fw-semibold" href="{{ route('login.show') }}">Login</a>
+                        <a class="nav-link site-link fw-semibold" href="{{ route('login') }}">Login</a>
                     @endguest
                 </div>
             </div>
@@ -96,7 +97,7 @@
                     <a class="site-link text-decoration-none" href="/#featured">Featured</a>
                     <a class="site-link text-decoration-none" href="/#articles">Articles</a>
                     <a class="site-link text-decoration-none" href="#newsletter">Newsletter</a>
-                    <a class="site-link text-decoration-none" href="{{ route('login.show') }}">Account</a>
+                    <a class="site-link text-decoration-none" href="{{ route('login') }}">Account</a>
                 </nav>
             </div>
         </div>
@@ -104,6 +105,9 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous">
+    </script>
+    <script>
+        feather.replace();
     </script>
     <script>
         document.getElementById('newsletter-form').addEventListener('submit', (event) => {

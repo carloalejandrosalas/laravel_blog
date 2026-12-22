@@ -1,11 +1,7 @@
 <x-layout>
 
     <div class="container py-5">
-        @if (session('status'))
-            <div class="alert alert-success mb-3">
-                {{ session('status') }}
-            </div>
-        @endif
+        <x-alert :session="session('status')" />
         <p class="eyebrow mb-4">More features await you</p>
         <h3 class="editorial-title mb-4">Login</h3>
 
@@ -24,7 +20,7 @@
             </div>
 
             <div>
-                <a class="text-black text-body-secondary" href="{{ route('login.show') }}">Forgot your password?</a>
+                <a class="text-black text-body-secondary" href="{{ route('login') }}">Forgot your password?</a>
 
             </div>
             <div>

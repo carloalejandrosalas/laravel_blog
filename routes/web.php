@@ -5,14 +5,27 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
 
+// Handle routes for visitors.
 Route::middleware(['visitor.handling'])->group(function () {
     Route::get('/', [HomeController::class, 'index']);
     Route::get('/posts/{post:slug}', [PostController::class, 'show'])->name('posts.show');
 });
 
-Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login.show');
-Route::post('/login', [AuthController::class, 'login'])->name('login.post');
-Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register.show');
-Route::post('/register', [AuthController::class, 'register'])->name('register.post');
+// Public routes for guests only.
+Route::middleware(['guest'])->group(function () {
+    Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+    Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register.show');
+    Route::post('/register', [AuthController::class, 'register'])->name('register.post');
+});
+
+// Private routes for authenticated users.
+Route::middleware(['auth'])->group(function () {
+    Route::get('/profile', [AuthController::class, 'profile'])->name('profile');
+    Route::put('/profile', [AuthController::class, 'updateProfile'])->name('profile.update');
+    Route::put('/profile/password', [AuthController::class, 'changePassword'])->name('profile.password');
+    Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
+});
+
+// Available for authenticated and guest users.
 Route::get('/email/verify', [AuthController::class, 'verifyEmail'])->name('email.verify');
-Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
