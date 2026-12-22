@@ -21,6 +21,13 @@ return new class extends Migration
             $table->timestamps();
         });
 
+        Schema::create('verify_email_tokens', function (Blueprint $table) {
+            $table->string('email')->primary();
+            $table->string('token', 255)->unique();
+            $table->dateTime('expires_at');
+            $table->timestamp('created_at')->nullable();
+        });
+
         Schema::create('password_reset_tokens', function (Blueprint $table) {
             $table->string('email')->primary();
             $table->string('token');
@@ -43,6 +50,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::dropIfExists('users');
+        Schema::dropIfExists('verify_email_tokens');
         Schema::dropIfExists('password_reset_tokens');
         Schema::dropIfExists('sessions');
     }

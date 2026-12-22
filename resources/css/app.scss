@@ -29,6 +29,11 @@
     }
 }
 
+.dropdown-item:active {
+    background-color: #19783b;
+    color: white;
+}
+
 .terminal-accent {
     color: #19783b;
 }
@@ -60,7 +65,11 @@
         position: absolute;
         z-index: -1;
         inset: 0;
-        background: linear-gradient(0deg, rgba(10, 28, 16, 0.9), rgba(10, 28, 16, 0.12));
+        background: linear-gradient(
+            0deg,
+            rgba(10, 28, 16, 0.9),
+            rgba(10, 28, 16, 0.12)
+        );
         content: "";
     }
 

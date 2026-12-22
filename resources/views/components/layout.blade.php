@@ -29,6 +29,26 @@
                     <a class="nav-link site-link fw-semibold" href="/#featured">Featured</a>
                     <a class="nav-link site-link fw-semibold" href="/#articles">Articles</a>
                     <a class="nav-link site-link fw-semibold" href="#newsletter">Newsletter</a>
+                    @auth
+                        <li class="nav-item dropdown">
+                            <button class="btn border-1 border-dark dropdown-toggle" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                {{ Auth::user()->name }}
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item dropdown-item-" href="#">Settings</a></li>
+                                <li><a class="dropdown-item dropdown-item-" href="#">Profile</a></li>
+                                <li><a class="dropdown-item dropdown-item-" href="#">Bookmarks</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item" href="{{ route('logout') }}">Logout</a></li>
+                            </ul>
+                        </li>
+                    @endauth
+                    @guest
+                        <a class="nav-link site-link fw-semibold" href="{{ route('login.show') }}">Login</a>
+                    @endguest
                 </div>
             </div>
         </nav>
@@ -76,6 +96,7 @@
                     <a class="site-link text-decoration-none" href="/#featured">Featured</a>
                     <a class="site-link text-decoration-none" href="/#articles">Articles</a>
                     <a class="site-link text-decoration-none" href="#newsletter">Newsletter</a>
+                    <a class="site-link text-decoration-none" href="{{ route('login.show') }}">Account</a>
                 </nav>
             </div>
         </div>
