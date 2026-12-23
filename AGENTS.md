@@ -179,5 +179,8 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 
 - The homepage is rendered by `HomeController` using `resources/views/pages/home.blade.php` and the shared `resources/views/components/layout.blade.php` component.
 - Featured articles and article cards are sample content, not connected to the post model or article pages. Newsletter signup is a UI preview; subscriptions are not saved or sent.
-- Bootstrap CSS and JavaScript are loaded from the CDN in the layout. Custom BEM-style Sass lives in `resources/css/app.scss` and is loaded after Bootstrap via Vite.
+- Laravel 13.49, Laravel Tinker 3.2, Laravel Boost 2.11, Pest 5.5, Laravel Pint 1.33, and Laravel Pail 1.3 are direct PHP dependencies.
+- Bootstrap 5.3.9 CSS and JavaScript and Feather Icons (unpkg CDN) are loaded in the layout; Feather icons are initialized with `feather.replace()`.
+- Vite 8.4, Laravel Vite Plugin 3.2, Sass Embedded 1.109, Concurrently 10.1, and optional Laravel Multiplex 0.4 are direct JavaScript dependencies.
+- Custom BEM-style Sass lives in `resources/css/app.scss` and is loaded after Bootstrap via Vite.
 - Use `pnpm run dev` for frontend development or `pnpm run build` for production assets. See `README.md` for setup and testing.

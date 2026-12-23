@@ -9,8 +9,35 @@ The homepage displays sample featured articles and article cards. They are not y
 ## Requirements
 
 - PHP 8.3 or later and Composer
-- Node.js 20.19.x or 22.12+ and pnpm
+- Node.js 20.19.x or 22.12+ and pnpm 12
 - SQLite and the PHP SQLite extension (or another configured database)
+
+## Dependencies
+
+### Backend
+
+- Laravel 13.49
+- Laravel Tinker 3.2
+- Laravel Boost 2.11
+- Pest 5.5 with the Laravel plugin 5.0
+- Laravel Pint 1.33
+- Laravel Pail 1.3
+- Laravel PAO 1.1
+- Faker 1.24
+- Mockery 1.6
+- Collision 8.10
+
+### Frontend
+
+- Bootstrap 5.3.9 from the jsDelivr CDN
+- Feather Icons from `unpkg.com/feather-icons` (unpinned CDN script)
+- Vite 8.4
+- Laravel Vite Plugin 3.2
+- Sass Embedded 1.109
+- Concurrently 10.1
+- Laravel Multiplex 0.4 (optional)
+
+Versions reflect the direct dependencies currently declared or installed in the project.
 
 ## Local setup
 
@@ -38,7 +65,7 @@ pnpm run dev
 
 ## Frontend
 
-Bootstrap CSS and its JavaScript bundle are loaded from the CDN in `resources/views/components/layout.blade.php`. Custom styles live in `resources/css/app.scss`, use BEM-style component classes, and are compiled by Vite. The layout loads the compiled Sass after Bootstrap.
+Bootstrap 5.3.9 CSS and JavaScript bundles are loaded from the CDN in `resources/views/components/layout.blade.php`. Feather Icons are also loaded from the CDN and initialized with `feather.replace()`. Custom styles live in `resources/css/app.scss`, use BEM-style component classes, and are compiled by Vite. The layout loads the compiled Sass after Bootstrap.
 
 Run `pnpm run build` to generate production assets. A running Vite development server or a production build is required to render the layout's assets.
 
