@@ -37,7 +37,7 @@
                                 {{ Auth::user()->name }}
                             </button>
                             <ul class="dropdown-menu">
-                                <li><a class="dropdown-item dropdown-item-" href="#">Settings</a></li>
+                                <li><a class="dropdown-item dropdown-item-" href="{{ route('settings') }}">Settings</a></li>
                                 <li><a class="dropdown-item dropdown-item-" href="{{ route('profile') }}">Profile</a></li>
                                 <li><a class="dropdown-item dropdown-item-" href="#">Bookmarks</a></li>
                                 <li>

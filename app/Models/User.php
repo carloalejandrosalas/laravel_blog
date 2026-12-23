@@ -15,6 +15,11 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
+    protected $casts = [
+        'email_notifications' => 'boolean',
+        'newsletter' => 'boolean',
+    ];
+
     /**
      * Get the attributes that should be cast.
      *

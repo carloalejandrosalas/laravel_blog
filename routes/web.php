@@ -25,6 +25,8 @@ Route::middleware(['auth'])->group(function () {
     Route::put('/profile', [AuthController::class, 'updateProfile'])->name('profile.update');
     Route::put('/profile/password', [AuthController::class, 'changePassword'])->name('profile.password');
     Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/settings', [AuthController::class, 'settings'])->name('settings');
+    Route::post('/settings', [AuthController::class, 'updateSettings'])->name('settings.update');
 });
 
 // Available for authenticated and guest users.

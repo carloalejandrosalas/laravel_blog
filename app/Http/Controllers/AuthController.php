@@ -196,6 +196,38 @@ class AuthController extends Controller
     }
 
     /**
+     * Show the user's settings page.
+     * GET /settings
+     * Requires authentication.
+     */
+    public function settings()
+    {
+        return view('auth.settings');
+    }
+
+    /**
+     * Update the user's notification settings.
+     * POST /settings
+     * Requires authentication.
+     */
+    public function updateSettings(Request $request)
+    {
+        $user = Auth::user();
+
+        $data = $request->validate([
+            'newsletter' => 'sometimes|required|in:yes',
+            'marketing' => 'sometimes|required|in:yes',
+        ]);
+
+        $user->newsletter = isset($data['newsletter']) && $data['newsletter'] == 'yes';
+        $user->marketing = isset($data['marketing']) && $data['marketing'] == 'yes';
+
+        $user->save();
+
+        return back()->with('status-notification-update', 'Notification settings updated successfully.');
+    }
+
+    /**
      * Log out the authenticated user.
      * POST /logout
      * Requires authentication.
