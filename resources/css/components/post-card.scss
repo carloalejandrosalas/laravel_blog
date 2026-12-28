@@ -1,0 +1,29 @@
+.post-card {
+    border: 1px solid #e4ece5;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 1rem 2rem rgba(20, 66, 34, 0.08);
+    }
+
+    &__title {
+        font-family: Georgia, serif;
+        letter-spacing: -0.04em;
+
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    &__image {
+        height: 11rem;
+        background: linear-gradient(135deg, #d9f5dd, #a5dbb1);
+        background-position: center;
+        background-size: cover;
+    }
+}

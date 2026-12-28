@@ -1,0 +1,43 @@
+.post-page {
+    &__header,
+    &__body {
+        max-width: 48rem;
+    }
+
+    &__title {
+        color: #17241b;
+    }
+
+    &__cover {
+        max-width: 72rem;
+        margin-inline: auto;
+        overflow: hidden;
+    }
+
+    &__image {
+        display: block;
+        width: 100%;
+        max-height: 36rem;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+    }
+
+    &__tag {
+        background: #f0f8f0;
+        color: #19783b;
+    }
+
+    &__description {
+        margin-bottom: 2rem;
+        color: #526357;
+        font-size: 1.25rem;
+        line-height: 1.6;
+    }
+
+    &__content {
+        color: #26382c;
+        font-size: 1.0625rem;
+        line-height: 1.85;
+        white-space: pre-line;
+    }
+}

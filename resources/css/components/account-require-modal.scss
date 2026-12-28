@@ -1,0 +1,47 @@
+.account-required-modal {
+    &__modal-content {
+        overflow: hidden;
+        border: 1px solid #dfece2;
+        border-radius: 1.5rem;
+        background: #fff;
+        box-shadow: 0 1.5rem 4rem rgba(16, 45, 27, 0.18);
+    }
+
+    &__body {
+        padding: clamp(1.75rem, 5vw, 2.75rem);
+    }
+
+    &__close {
+        position: absolute;
+        z-index: 1;
+        top: 1.5rem;
+        right: 1.5rem;
+    }
+
+    &__icon {
+        display: grid;
+        width: 3.25rem;
+        height: 3.25rem;
+        place-items: center;
+        border-radius: 1rem;
+        background: #e7f5ea;
+        color: #19783b;
+    }
+
+    &__title {
+        color: #17241b;
+        font-size: clamp(2rem, 5vw, 2.5rem);
+        line-height: 1.1;
+    }
+
+    &__description {
+        max-width: 24rem;
+        color: #526357;
+        line-height: 1.6;
+    }
+
+    &__signin {
+        color: #526357;
+        font-size: 0.9rem;
+    }
+}
