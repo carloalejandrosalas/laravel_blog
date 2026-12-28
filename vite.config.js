@@ -5,7 +5,7 @@ import { bunny } from "laravel-vite-plugin/fonts";
 export default defineConfig({
     plugins: [
         laravel({
-            input: ["resources/css/app.scss", "resources/js/app.js"],
+            input: ["resources/css/app.scss", "resources/js/app.ts"],
             refresh: true,
             fonts: [
                 bunny("Instrument Sans", {

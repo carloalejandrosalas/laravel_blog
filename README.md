@@ -4,7 +4,7 @@ A Laravel 13 blog with a responsive Bootstrap layout and custom Sass styling.
 
 ## Current status
 
-The homepage displays sample featured articles and article cards. They are not yet connected to the post model or article pages. The newsletter form is a UI preview: it does not save subscriptions or send email.
+The homepage displays sample featured articles and article cards. They are not yet connected to the post model or article pages. The newsletter form is a UI preview: it does not save subscriptions or send email. Post likes, the like count, and read-later buttons are also previews; selections are not saved and reset on refresh.
 
 ## Requirements
 

@@ -5,24 +5,16 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StorePostRequest;
 use App\Http\Requests\UpdatePostRequest;
 use App\Models\Post;
+use App\Models\SavedPost;
 use App\Models\VisitorPost;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class PostController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        //
-        $posts = Post::all();
-
-        return response()->json($posts);
-    }
-
     /**
      * Show the form for creating a new resource.
      */
@@ -48,6 +40,8 @@ class PostController extends Controller
     {
         $post = Post::where('slug', $slug)->firstOrFail();
 
+        $isSaved = SavedPost::where('post_id', $post->id)->where('user_id', Auth::id())->exists();
+
         DB::transaction(function () use ($request, $post) {
             // Determine the visitor (either a logged-in user or a visitor identified by a cookie)
             $user = $request->user();
@@ -65,7 +59,7 @@ class PostController extends Controller
         });
 
         // After registering the visitor's view, return the post view.
-        return view('pages.posts.show', ['post' => $post]);
+        return view('pages.posts.show', ['post' => $post, 'isSaved' => $isSaved]);
     }
 
     /**
@@ -96,6 +90,81 @@ class PostController extends Controller
         return response()->json(['message' => 'Post deleted successfully.']);
     }
 
+    /**
+     * Toggle the saved state of a post for the current user or visitor.
+     * POST /posts/{post:slug}/toggle-saved
+     */
+    public function toggleSaved(Request $request, string $slug)
+    {
+        $post = Post::where('slug', $slug)->firstOrFail();
+
+        $user = Auth::user();
+
+        if (! $user) {
+            return response()->json(['message' => 'User not found.'], 404);
+        }
+
+        $doesSaved = SavedPost::where('post_id', $post->id)
+            ->where('user_id', $user->id)
+            ->exists();
+
+        DB::transaction(function () use ($post, $user, $doesSaved) {
+
+            if ($doesSaved) {
+                SavedPost::where('post_id', $post->id)
+                    ->where('user_id', $user->id)
+                    ->delete();
+            } else {
+                SavedPost::create([
+                    'post_id' => $post->id,
+                    'user_id' => $user->id,
+                ]);
+            }
+        });
+
+        return response()->json(
+            ['message' => $doesSaved ? 'Post unsaved successfully.' : 'Post saved successfully.']
+        );
+    }
+
+    /**
+     * Set the liked state of a post for the current user.
+     * POST /posts/{post:slug}/toggle-like
+     */
+    public function toggleLike(Request $request, string $slug): JsonResponse
+    {
+        $post = Post::where('slug', $slug)->firstOrFail();
+        $request->validate([
+            'liked' => ['required', 'boolean'],
+        ]);
+        $user = $request->user();
+
+        if (! $user) {
+            return response()->json(['message' => 'Unauthenticated.'], 401);
+        }
+
+        $liked = $request->boolean('liked');
+
+        if ($liked) {
+            $post->likes()->firstOrCreate([
+                'user_id' => $user->getAuthIdentifier(),
+            ]);
+        } else {
+            $post->likes()
+                ->where('user_id', $user->getAuthIdentifier())
+                ->delete();
+        }
+
+        return response()->json([
+            'liked' => $liked,
+            'likes_count' => $post->likes()->count(),
+        ]);
+    }
+
+    /**
+     * Set the specified post as the editor's pick.
+     * PATCH /posts/{post:slug}/make-editors-pick
+     */
     public function makeItEditorsPick(Post $post)
     {
         DB::transaction(function () use ($post) {

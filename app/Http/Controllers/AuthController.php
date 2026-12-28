@@ -11,6 +11,7 @@ use App\Services\VerifyTokenService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Notification;
 
 class AuthController extends Controller
 {
@@ -137,6 +138,7 @@ class AuthController extends Controller
      */
     public function updateProfile(Request $request)
     {
+        /** @var User $user */
         $user = Auth::user();
 
         $data = $request->validate([
@@ -156,7 +158,7 @@ class AuthController extends Controller
 
             VerifyTokenService::enrollNewToken($data['email'], $token);
 
-            $user->notify(new VerifyYourNewEmail($token));
+            Notification::send($user, new VerifyYourNewEmail($token));
 
             // If all went well, save the user and return with status message.
             $user->save();
@@ -176,6 +178,7 @@ class AuthController extends Controller
      */
     public function changePassword(Request $request)
     {
+        /** @var User $user */
         $user = Auth::user();
 
         $data = $request->validate([
@@ -212,6 +215,7 @@ class AuthController extends Controller
      */
     public function updateSettings(Request $request)
     {
+        /** @var User $user */
         $user = Auth::user();
 
         $data = $request->validate([

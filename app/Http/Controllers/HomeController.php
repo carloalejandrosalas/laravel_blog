@@ -22,8 +22,12 @@ class HomeController extends Controller
         $highlightedPostIds = Cache::remember('highlightedPostIds', 1800, function () {
             $topPosts = Post::where('status', PostStatusEnum::PUBLISHED)->withCount('visitors')
                 ->orderBy('visitors_count', 'desc')->limit(3)->get();
-            $moreLikes = Post::where('status', PostStatusEnum::PUBLISHED)->withCount('likes')
-                ->orderBy('likes_count', 'desc')->limit(3)->get();
+
+            $moreLikes = Post::withCount('likes')->where('status', PostStatusEnum::PUBLISHED)
+                ->where('likes_count', '>', 0)
+                ->orderBy('likes_count', 'desc')
+                ->limit(3)
+                ->pluck('id');
 
             return collect([$topPosts, $moreLikes])->flatten()->pluck('id')->unique()->values()->all();
         });

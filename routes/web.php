@@ -27,6 +27,10 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/settings', [AuthController::class, 'settings'])->name('settings');
     Route::post('/settings', [AuthController::class, 'updateSettings'])->name('settings.update');
+
+    // Posts
+    Route::post('/posts/{post:slug}/toggle-saved', [PostController::class, 'toggleSaved'])->name('posts.toggle-saved');
+    Route::post('/posts/{post:slug}/toggle-like', [PostController::class, 'toggleLike'])->name('posts.toggle-like');
 });
 
 // Available for authenticated and guest users.

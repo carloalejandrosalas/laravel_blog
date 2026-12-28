@@ -9,7 +9,7 @@
     <title>{{ $title }}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    @vite('resources/css/app.scss')
+    @vite(['resources/css/app.scss', 'resources/js/app.ts'])
     <script src="https://unpkg.com/feather-icons"></script>
 </head>
 
@@ -103,9 +103,39 @@
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous">
-    </script>
+
+    <div class="modal fade account-required-modal" id="accountRequiredModal" tabindex="-1" aria-hidden="true"
+        aria-labelledby="accountRequiredModalLabel" aria-describedby="accountRequiredModalDescription">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content account-required-modal__modal-content">
+                <button type="button" class="btn-close account-required-modal__close" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+                <div class="modal-body account-required-modal__body">
+                    <span class="account-required-modal__icon mb-4" aria-hidden="true">
+                        <i data-feather="bookmark"></i>
+                    </span>
+                    <p class="eyebrow mb-2">A little more for dedicated readers</p>
+                    <h2 class="modal-title editorial-title account-required-modal__title mb-3"
+                        id="accountRequiredModalLabel">Keep the good stories close.</h2>
+                    <p class="account-required-modal__description mb-4" id="accountRequiredModalDescription">
+                        Create a free account or sign in to save, like and organize your favorite stories for later.
+                    </p>
+                    <div class="d-grid d-sm-flex gap-2">
+                        <a href="{{ route('register.show') }}" class="btn btn-success px-4">Create an account</a>
+                        <button type="button" class="btn btn-ghost text-secondary border border-secondary px-4"
+                            data-bs-dismiss="modal">
+                            Maybe later
+                        </button>
+                    </div>
+                    <p class="account-required-modal__signin mb-0 mt-4">
+                        Already have an account? <a class="site-link fw-semibold" href="{{ route('login') }}">Sign
+                            in</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
         feather.replace();
     </script>

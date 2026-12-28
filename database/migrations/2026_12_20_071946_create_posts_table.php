@@ -36,11 +36,13 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        Schema::create('likes', function (Blueprint $table) {
+        Schema::create('saved_posts', function (Blueprint $table) {
             $table->id();
             $table->foreignIdFor(User::class, 'user_id')->constrained()->onDelete('cascade');
             $table->foreignIdFor(Post::class, 'post_id')->constrained()->onDelete('cascade');
             $table->timestamps();
+
+            $table->unique(['post_id', 'user_id']);
         });
 
         Schema::create('visitors_posts', function (Blueprint $table) {
@@ -60,6 +62,7 @@ return new class extends Migration
      */
     public function down(): void
     {
+        Schema::dropIfExists('saved_posts');
         Schema::dropIfExists('visitors_posts');
         Schema::dropIfExists('likes');
         Schema::dropIfExists('visitors');
