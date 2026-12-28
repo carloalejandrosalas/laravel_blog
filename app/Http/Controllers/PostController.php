@@ -7,6 +7,7 @@ use App\Http\Requests\UpdatePostRequest;
 use App\Models\Post;
 use App\Models\SavedPost;
 use App\Models\VisitorPost;
+use App\Services\PaginationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -158,6 +159,51 @@ class PostController extends Controller
         return response()->json([
             'liked' => $liked,
             'likes_count' => $post->likes()->count(),
+        ]);
+    }
+
+    public function bookmarks(Request $request)
+    {
+        $user = Auth::user();
+
+        if (! $user) {
+            return redirect('home');
+        }
+
+        $pageSavedPosts = $request->input('page-saved', 1);
+        $pageLikedPosts = $request->input('page-liked', 1);
+
+        $countSavedPosts = $user->savedPosts()->count();
+        $paginationPosts = new PaginationService($pageSavedPosts, $countSavedPosts);
+
+        $countLikedPosts = $user->likedPosts()->count();
+        $paginationLikedPosts = new PaginationService($pageLikedPosts, $countLikedPosts);
+
+        $savedPosts = $user->savedPosts()
+            ->orderBy('created_at', 'desc')
+            ->limit($paginationPosts->getPerPage())
+            ->offset($paginationPosts->getOffset())
+            ->with('post')
+            ->get()
+            ->pluck('post');
+
+        $likedPosts = $user->likedPosts()
+            ->orderBy('created_at', 'desc')
+            ->limit($paginationLikedPosts->getPerPage())
+            ->offset($paginationLikedPosts->getOffset())
+            ->with('post')
+            ->get()
+            ->pluck('post');
+
+        // $savedPosts = $savedPosts->slice($paginationPosts->getOffset(), $paginationPosts->getPerPage());
+
+        // $likedPosts = $likedPosts->slice($paginationLikedPosts->getOffset(), $paginationLikedPosts->getPerPage());
+
+        return view('posts.bookmarks', [
+            'savedPosts' => $savedPosts,
+            'likedPosts' => $likedPosts,
+            'paginationPosts' => $paginationPosts,
+            'paginationLikedPosts' => $paginationLikedPosts,
         ]);
     }
 

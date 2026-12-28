@@ -1,4 +1,4 @@
-@props(['title' => 'Laravel Blog', 'description' => 'A Laravel Blog for curious minds.'])
+@props(['title' => '', 'description' => 'A Laravel Blog for curious minds.'])
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,7 +6,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="{{ $description }}">
-    <title>{{ $title }}</title>
+    <title>
+        @if ($title === '')
+            Laravel Blog
+        @else
+            {{ $title }} - Laravel Blog
+        @endif
+    </title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     @vite(['resources/css/app.scss', 'resources/js/app.ts'])
@@ -39,7 +45,8 @@
                             <ul class="dropdown-menu">
                                 <li><a class="dropdown-item dropdown-item-" href="{{ route('settings') }}">Settings</a></li>
                                 <li><a class="dropdown-item dropdown-item-" href="{{ route('profile') }}">Profile</a></li>
-                                <li><a class="dropdown-item dropdown-item-" href="#">Bookmarks</a></li>
+                                <li><a class="dropdown-item dropdown-item-" href="{{ route('bookmarks') }}">Bookmarks</a>
+                                </li>
                                 <li>
                                     <hr class="dropdown-divider">
                                 </li>

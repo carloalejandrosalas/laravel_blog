@@ -15,4 +15,14 @@ class Likeable extends Model
     {
         return $this->morphTo();
     }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function post()
+    {
+        return $this->morphTo(null, 'likeable_type', 'likeable_id');
+    }
 }

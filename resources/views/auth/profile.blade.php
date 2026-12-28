@@ -1,4 +1,4 @@
-<x-layout title="Profile - Laravel Blog">
+<x-layout title="Profile">
     <div class="container py-5">
         <p class="eyebrow mb-4">
             Manage your account information below.

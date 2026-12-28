@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -45,14 +44,16 @@ class User extends Authenticatable
      */
     public function savedPosts(): HasMany
     {
-        return $this->hasMany(SavedPost::class);
+        return $this->hasMany(SavedPost::class, 'user_id');
     }
 
     /**
      * Get the posts liked by the user.
      */
-    public function likedPosts(): MorphMany
+    public function likedPosts(): HasMany
     {
-        return $this->morphMany(Likeable::class, 'likeable');
+        return $this->hasMany(Likeable::class, 'user_id')
+            ->where('likeable_type', Post::class)
+            ->with('likeable');
     }
 }

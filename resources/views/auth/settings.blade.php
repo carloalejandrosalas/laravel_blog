@@ -1,4 +1,4 @@
-<x-layout>
+<x-layout :title="'Settings'">
     <div class="container py-5">
         <x-alert :session="session('status')" />
         <p class="eyebrow mb-4">Manage notification preferences here.</p>
