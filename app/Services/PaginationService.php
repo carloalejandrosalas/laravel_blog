@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Services;
 
 /**
@@ -30,7 +32,7 @@ class PaginationService
     /**
      * Create a new class instance.
      */
-    public function __construct($currentPage = 1, $totalItems = 0, $perPage = 15)
+    public function __construct(int $currentPage = 1, int $totalItems = 0, int $perPage = 15)
     {
         $this->currentPage = $currentPage;
         $this->totalItems = $totalItems;

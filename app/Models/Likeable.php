@@ -1,16 +1,17 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 
+#[Fillable(['user_id'])]
+#[Table(name: 'likeables')]
 class Likeable extends Model
 {
-    //
-    protected $table = 'likeables';
-
-    protected $fillable = ['user_id'];
-
     public function likeable()
     {
         return $this->morphTo();

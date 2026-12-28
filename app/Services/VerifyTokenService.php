@@ -34,11 +34,7 @@ class VerifyTokenService
             return false;
         }
 
-        if ($tokenRecord->expires_at < now()) {
-            return false;
-        }
-
-        return true;
+        return ! ($tokenRecord->expires_at < now());
     }
 
     /**

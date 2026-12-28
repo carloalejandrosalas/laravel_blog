@@ -10,15 +10,12 @@ class VerifyYourNewEmail extends Notification
 {
     use Queueable;
 
-    protected string $token;
-
     /**
      * Create a new notification instance.
      */
-    public function __construct(string $token)
-    {
-        $this->token = $token;
-    }
+    public function __construct(
+        protected string $token,
+    ) {}
 
     /**
      * Get the notification's delivery channels.

@@ -14,30 +14,25 @@ class Paginator extends Component
     public int $totalPages;
 
     /**
-     * The current page number.
-     */
-    public int $currentPage;
-
-    /**
-     * The base URL for the pagination links.
-     */
-    public string $baseUrl;
-
-    /**
-     * The query parameter name for the page number.
-     */
-    public string $pageArg;
-
-    /**
      * Create a new component instance.
      */
-    public function __construct($totalPages = 0, $currentPage = 1, $baseUrl = '', $pageArg = 'page')
-    {
+    public function __construct(
+        $totalPages = 0,
+        /**
+         * The current page number.
+         */
+        public int $currentPage = 1,
+        /**
+         * The base URL for the pagination links.
+         */
+        public string $baseUrl = '',
+        /**
+         * The query parameter name for the page number.
+         */
+        public string $pageArg = 'page',
+    ) {
         //
         $this->totalPages = $totalPages ?? 0;
-        $this->currentPage = $currentPage;
-        $this->baseUrl = $baseUrl;
-        $this->pageArg = $pageArg;
     }
 
     public function isFirstPage(): bool

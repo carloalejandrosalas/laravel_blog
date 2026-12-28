@@ -34,6 +34,6 @@ class HomeController extends Controller
 
         $highlightedPosts = Post::whereIn('id', $highlightedPostIds)->get();
 
-        return view('pages.home', compact('latestPost', 'editorsPick', 'highlightedPosts'));
+        return view('pages.home', ['latestPost' => $latestPost, 'editorsPick' => $editorsPick, 'highlightedPosts' => $highlightedPosts]);
     }
 }

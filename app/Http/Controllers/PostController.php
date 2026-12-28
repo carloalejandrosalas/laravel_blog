@@ -30,13 +30,13 @@ class PostController extends Controller
             ->limit($paginator->getPerPage())
             ->offset($paginator->getOffset())->get();
 
-        return view('posts.index', compact('posts', 'paginator'));
+        return view('posts.index', ['posts' => $posts, 'paginator' => $paginator]);
     }
 
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(): void
     {
         //
     }
@@ -83,7 +83,7 @@ class PostController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Post $post)
+    public function edit(Post $post): void
     {
         //
     }
