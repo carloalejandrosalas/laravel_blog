@@ -108,6 +108,39 @@ it('requires a boolean liked state', function () {
     $this->assertDatabaseCount('likeables', 0);
 });
 
+it('renders bookmark pagination links without resetting the other list', function () {
+    $user = User::factory()->create();
+    $posts = Post::factory()->count(31)->create(['user_id' => $user->id]);
+
+    foreach ($posts as $post) {
+        SavedPost::create(['user_id' => $user->id, 'post_id' => $post->id]);
+        $post->likes()->create(['user_id' => $user->id]);
+    }
+
+    $response = $this->actingAs($user)
+        ->get(route('bookmarks', ['page-saved' => 2, 'page-liked' => 2]));
+
+    $response->assertOk();
+    $document = new DOMDocument;
+    expect($document->loadHTML($response->getContent(), LIBXML_NOERROR | LIBXML_NOWARNING))->toBeTrue();
+    $xpath = new DOMXPath($document);
+
+    $links = $xpath->query('//nav[@class="paginator"]');
+    expect($links->length)->toBe(2);
+
+    foreach ([
+        [0, 'page-saved', 'page-liked'],
+        [1, 'page-liked', 'page-saved'],
+    ] as [$index, $pageArg, $otherPageArg]) {
+        foreach (['Previous page' => 1, 'Next page' => 3, 'Page 1' => 1] as $label => $page) {
+            $link = $xpath->query('.//a[@aria-label="'.$label.'"]', $links->item($index))->item(0);
+            expect($link)->not->toBeNull();
+            parse_str(parse_url($link->getAttribute('href'), PHP_URL_QUERY), $query);
+            expect($query)->toMatchArray([$pageArg => (string) $page, $otherPageArg => '2']);
+        }
+    }
+});
+
 it('returns not found for an unknown post slug', function () {
     $this->get('/posts/no-such-post')->assertNotFound();
 });

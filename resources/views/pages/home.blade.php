@@ -61,5 +61,10 @@
                 @endforeach
             </div>
         </section>
+        <a href="{{ route('posts.index') }}"
+            class="fst-italic text-decoration-underline d-block mt-4 text-body-secondary text-success:hover">
+            Explore More Stories
+            <i data-feather="chevron-right" class="mb-1"></i>
+        </a>
     </div>
 </x-layout>

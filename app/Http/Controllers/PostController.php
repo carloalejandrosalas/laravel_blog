@@ -6,7 +6,9 @@ use App\Http\Requests\StorePostRequest;
 use App\Http\Requests\UpdatePostRequest;
 use App\Models\Post;
 use App\Models\SavedPost;
+use App\Models\User;
 use App\Models\VisitorPost;
+use App\PostStatusEnum;
 use App\Services\PaginationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -16,6 +18,21 @@ use Illuminate\View\View;
 
 class PostController extends Controller
 {
+    public function index(Request $request): View
+    {
+        $page = $request->query('page', 1);
+
+        $postsCount = Post::where('status', PostStatusEnum::PUBLISHED)->count();
+        $paginator = new PaginationService($page, $postsCount);
+
+        $posts = Post::where('status', PostStatusEnum::PUBLISHED)
+            ->orderBy('created_at', 'desc')
+            ->limit($paginator->getPerPage())
+            ->offset($paginator->getOffset())->get();
+
+        return view('posts.index', compact('posts', 'paginator'));
+    }
+
     /**
      * Show the form for creating a new resource.
      */
@@ -164,6 +181,7 @@ class PostController extends Controller
 
     public function bookmarks(Request $request)
     {
+        /** @var User $user */
         $user = Auth::user();
 
         if (! $user) {

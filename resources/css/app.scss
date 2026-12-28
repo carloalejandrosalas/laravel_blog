@@ -117,3 +117,7 @@
         transition: none;
     }
 }
+
+.text-success\:hover:hover {
+    color: var(--bs-success) !important;
+}

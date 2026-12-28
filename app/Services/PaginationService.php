@@ -30,10 +30,11 @@ class PaginationService
     /**
      * Create a new class instance.
      */
-    public function __construct($currentPage = 1, $totalItems = 0)
+    public function __construct($currentPage = 1, $totalItems = 0, $perPage = 15)
     {
         $this->currentPage = $currentPage;
         $this->totalItems = $totalItems;
+        $this->perPage = $perPage;
         $this->totalPages = (int) ceil($totalItems / $this->perPage);
     }
 
@@ -59,6 +60,6 @@ class PaginationService
 
     public function getOffset(): int
     {
-        return ($this->currentPage - 1) * $this->perPage;
+        return $this->currentPage > 1 ? ($this->currentPage - 1) * $this->perPage : 0;
     }
 }

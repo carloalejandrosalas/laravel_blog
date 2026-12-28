@@ -34,7 +34,8 @@
                 <div class="navbar-nav ms-auto align-items-md-center gap-md-4 pt-3 pt-md-0">
                     <a class="nav-link site-link fw-semibold" href="/">Home</a>
                     <a class="nav-link site-link fw-semibold" href="/#featured">Featured</a>
-                    <a class="nav-link site-link fw-semibold" href="/#articles">Articles</a>
+                    <a class="nav-link site-link fw-semibold" href="/#articles">Highlights</a>
+                    <a class="nav-link site-link fw-semibold" href="{{ route('posts.index') }}">All Stories</a>
                     <a class="nav-link site-link fw-semibold" href="#newsletter">Newsletter</a>
                     @auth
                         <li class="nav-item dropdown">
