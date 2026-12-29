@@ -1,0 +1,102 @@
+.error-page {
+    min-height: 42rem;
+    background:
+        radial-gradient(circle at 12% 20%, rgba(163, 255, 181, 0.28), transparent 18rem),
+        linear-gradient(135deg, #f7fbf7, #edf6ef);
+
+    &__card {
+        min-height: 30rem;
+        border: 1px solid #dde9df;
+        box-shadow: 0 1.25rem 4rem rgba(20, 66, 34, 0.1);
+        background: #fff;
+    }
+
+    &__visual {
+        min-height: 18rem;
+        background:
+            linear-gradient(rgba(163, 255, 181, 0.06) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(163, 255, 181, 0.06) 1px, transparent 1px),
+            linear-gradient(145deg, #123d22, #1d6033);
+        background-size:
+            2rem 2rem,
+            2rem 2rem,
+            auto;
+        color: #fff;
+    }
+
+    &__code {
+        color: #a3ffb5;
+        font-family: Georgia, serif;
+        font-size: clamp(6.5rem, 15vw, 10rem);
+        font-weight: 700;
+        letter-spacing: -0.08em;
+        line-height: 0.82;
+        text-shadow: 0 0.35rem 2rem rgba(163, 255, 181, 0.12);
+    }
+
+    &__status {
+        color: #d8eddb;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+
+        svg {
+            width: 1rem;
+            height: 1rem;
+        }
+    }
+
+    &__content {
+        min-height: 18rem;
+    }
+
+    &__title {
+        max-width: 34rem;
+        color: #17241b;
+    }
+
+    &__description {
+        max-width: 38rem;
+        color: #526357;
+        font-size: 1.125rem;
+        line-height: 1.65;
+    }
+
+    .btn-success,
+    .btn-ghost {
+        align-items: center;
+        justify-content: center;
+        gap: 0.25rem;
+
+        svg {
+            width: 1.125rem;
+            height: 1.125rem;
+        }
+    }
+
+    .btn-success {
+        background: #19783b;
+        border-color: #19783b;
+
+        &:hover {
+            background: #123d22;
+            border-color: #123d22;
+        }
+    }
+}
+
+@media (max-width: 767.98px) {
+    .error-page {
+        min-height: auto;
+
+        &__card {
+            min-height: 0;
+        }
+
+        &__visual,
+        &__content {
+            min-height: 18rem;
+        }
+    }
+}
