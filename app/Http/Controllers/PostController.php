@@ -192,10 +192,10 @@ class PostController extends Controller
         $pageLikedPosts = $request->input('page-liked', 1);
 
         $countSavedPosts = $user->savedPosts()->count();
-        $paginationPosts = new PaginationService($pageSavedPosts, $countSavedPosts);
+        $paginationPosts = new PaginationService($pageSavedPosts, $countSavedPosts, 5);
 
         $countLikedPosts = $user->likedPosts()->count();
-        $paginationLikedPosts = new PaginationService($pageLikedPosts, $countLikedPosts);
+        $paginationLikedPosts = new PaginationService($pageLikedPosts, $countLikedPosts, 5);
 
         $savedPosts = $user->savedPosts()
             ->orderBy('created_at', 'desc')
