@@ -178,9 +178,11 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 ## Blog project context
 
 - The homepage is rendered by `HomeController` using `resources/views/pages/home.blade.php` and the shared `resources/views/components/layout.blade.php` component.
-- Featured articles and article cards are sample content, not connected to the post model or article pages. Newsletter signup is a UI preview; subscriptions are not saved or sent.
-- Laravel 13.49, Laravel Tinker 3.2, Laravel Boost 2.11, Pest 5.5, Laravel Pint 1.33, and Laravel Pail 1.3 are direct PHP dependencies.
-- Bootstrap 5.3.9 CSS and JavaScript and Feather Icons (unpkg CDN) are loaded in the layout; Feather icons are initialized with `feather.replace()`.
-- Vite 8.4, Laravel Vite Plugin 3.2, Sass Embedded 1.109, Concurrently 10.1, and optional Laravel Multiplex 0.4 are direct JavaScript dependencies.
-- Custom BEM-style Sass lives in `resources/css/app.scss` and is loaded after Bootstrap via Vite.
+- The homepage uses database-backed published posts; its highlighted-post selection is cached for 30 minutes. It currently expects at least one published post. Newsletter signup is a UI preview; subscriptions are not saved or sent.
+- `PostController` renders slug-based story pages, the authenticated All Stories page, and the authenticated Bookmarks page. Authenticated readers can like and save posts; their selections persist.
+- Bookmarks display saved and liked posts in separate lists. `PaginationService` and `resources/views/components/common/paginator.blade.php` provide pagination using independent `page-saved` and `page-liked` query parameters; links preserve other query parameters.
+- Laravel 13.49, Laravel Tinker 3.2, Laravel Boost 2.11, Pest 5.5, Laravel Pint 1.33, Laravel Pail 1.3, and Rector 2.9 are direct PHP dependencies.
+- Bootstrap 5.3.9 CSS and Feather Icons are loaded from CDNs; Feather icons are initialized with `feather.replace()`. Bootstrap JavaScript, Alpine.js, and SweetAlert2 are bundled through `resources/js/app.ts` and its post components.
+- Vite 8.4, Laravel Vite Plugin 3.2, TypeScript 7.1, Sass Embedded 1.109, Concurrently 10.1, and optional Laravel Multiplex 0.4 are direct JavaScript dependencies.
+- Custom BEM-style Sass is compiled from `resources/css/app.scss`, with component and page styles in `resources/css/components/` and `resources/css/pages/`.
 - Use `pnpm run dev` for frontend development or `pnpm run build` for production assets. See `README.md` for setup and testing.

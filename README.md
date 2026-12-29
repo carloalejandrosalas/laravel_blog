@@ -4,7 +4,11 @@ A Laravel 13 blog with a responsive Bootstrap layout and custom Sass styling.
 
 ## Current status
 
-The homepage displays sample featured articles and article cards. They are not yet connected to the post model or article pages. The newsletter form is a UI preview: it does not save subscriptions or send email. Post likes, the like count, and read-later buttons are also previews; selections are not saved and reset on refresh.
+The homepage displays published posts from the database, including the latest story, an editor's pick, and highlighted stories. Story pages are available by slug. The authenticated All Stories page lists published posts.
+
+Signed-in readers can like or save stories; these selections persist and appear in separate lists on the Bookmarks page. Each list has independent pagination. Guests are prompted to sign in or register when they try to like or save a story.
+
+The newsletter form is a UI preview: it does not save subscriptions or send email.
 
 ## Requirements
 
@@ -23,14 +27,17 @@ The homepage displays sample featured articles and article cards. They are not y
 - Laravel Pint 1.33
 - Laravel Pail 1.3
 - Laravel PAO 1.1
+- Rector 2.9
 - Faker 1.24
 - Mockery 1.6
 - Collision 8.10
 
 ### Frontend
 
-- Bootstrap 5.3.9 from the jsDelivr CDN
+- Bootstrap 5.3.9 CSS from the jsDelivr CDN, with JavaScript bundled by Vite
 - Feather Icons from `unpkg.com/feather-icons` (unpinned CDN script)
+- Alpine.js 3.17 and SweetAlert2 11.26
+- TypeScript 7.1
 - Vite 8.4
 - Laravel Vite Plugin 3.2
 - Sass Embedded 1.109
@@ -51,7 +58,7 @@ pnpm install
 pnpm run build
 ```
 
-The example environment uses SQLite. Configure `.env` before migrating if you prefer another database. Do not overwrite an existing `.env` file.
+The example environment uses SQLite. Configure `.env` before migrating if you prefer another database. Do not overwrite an existing `.env` file. The homepage currently expects at least one published post in the database.
 
 Start the application and Vite in separate terminals:
 
@@ -65,7 +72,9 @@ pnpm run dev
 
 ## Frontend
 
-Bootstrap 5.3.9 CSS and JavaScript bundles are loaded from the CDN in `resources/views/components/layout.blade.php`. Feather Icons are also loaded from the CDN and initialized with `feather.replace()`. Custom styles live in `resources/css/app.scss`, use BEM-style component classes, and are compiled by Vite. The layout loads the compiled Sass after Bootstrap.
+The layout loads Bootstrap CSS and Feather Icons from CDNs and initializes icons with `feather.replace()`. The Vite entry point `resources/js/app.ts` imports Bootstrap JavaScript and registers the Alpine post components. Custom BEM-style Sass is compiled from `resources/css/app.scss`, with component and page styles in `resources/css/components/` and `resources/css/pages/`.
+
+The reusable paginator in `resources/views/components/common/paginator.blade.php` retains existing query parameters when changing pages. Bookmarks use `page-saved` and `page-liked` independently.
 
 Run `pnpm run build` to generate production assets. A running Vite development server or a production build is required to render the layout's assets.
 
