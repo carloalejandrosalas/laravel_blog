@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PostController;
+use App\Http\Controllers\SubscriberController;
 use Illuminate\Support\Facades\Route;
 
 // Handle routes for visitors.
@@ -34,8 +35,12 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/posts/{post:slug}/toggle-saved', [PostController::class, 'toggleSaved'])->name('posts.toggle-saved');
     Route::post('/posts/{post:slug}/toggle-like', [PostController::class, 'toggleLike'])->name('posts.toggle-like');
     Route::get('/bookmarks', [PostController::class, 'bookmarks'])->name('bookmarks');
+
+    // TODO create a middleware for admin-only routes.
+    Route::get('/subscribers', [SubscriberController::class, 'index'])->name('subscribers.index');
 });
 
 // Available for authenticated and guest users.
 Route::get('/email/verify', [AuthController::class, 'verifyEmail'])->name('email.verify');
 Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
+Route::post('/subscribers', [SubscriberController::class, 'store'])->name('subscribers.store');
