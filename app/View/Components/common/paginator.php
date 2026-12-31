@@ -30,8 +30,12 @@ class Paginator extends Component
          * The query parameter name for the page number.
          */
         public string $pageArg = 'page',
+
+        /**
+         * The message to display when there are no pages.
+         */
+        public string $emptyMessage = 'No pages available',
     ) {
-        //
         $this->totalPages = $totalPages ?? 0;
     }
 
@@ -64,6 +68,8 @@ class Paginator extends Component
             'totalPages' => $this->totalPages,
             'currentPage' => $this->currentPage,
             'baseUrl' => $this->baseUrl,
+            'pageArg' => $this->pageArg,
+            'emptyMessage' => $this->emptyMessage,
         ]);
     }
 }

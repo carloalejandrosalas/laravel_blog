@@ -33,6 +33,10 @@ class DatabaseSeeder extends Seeder
         // Execute the post seeder to populate posts in the database
         $this->call(PostSeeder::class);
 
+        // Execute the visitor post factory to populate visitor posts in the database
         VisitorPost::factory(20)->create();
+
+        // Execute the likeable seeder to populate likeable entries in the database
+        $this->call(LikeableSeeder::class);
     }
 }

@@ -33,13 +33,18 @@
                 </div>
                 <div class="col-lg-4">
                     <article class="post-feature rounded-4 p-4 d-flex align-items-end h-100"
-                        style="background-image: url('{{ $editorsPick->image_url }}')">
+                        style="background-image: url('{{ $editorsPick ? $editorsPick->image_url : '' }}')">
                         <div class="post-feature__content">
                             <p class="post-feature__label text-uppercase small fw-semibold mb-3">Editor's pick </p>
-                            <a class="post-feature__title" href="{{ route('posts.show', $editorsPick->slug) }}">
-                                <h3 class="editorial-title h2 mb-3">{{ $editorsPick->title }}</h3>
-                            </a>
-                            <p class="post-feature__description mb-0">{{ $editorsPick->sample_description }}</p>
+                            @if ($editorsPick)
+                                <a class="post-feature__title" href="{{ route('posts.show', $editorsPick->slug) }}">
+                                    <h3 class="editorial-title h2 mb-3">{{ $editorsPick->title }}</h3>
+                                </a>
+                                <p class="post-feature__description mb-0">{{ $editorsPick->sample_description }}</p>
+                            @else
+                                <p class="post-feature__description mb-0">No editor's pick available.</p>
+                                @endelse
+                            @endif
                         </div>
                     </article>
                 </div>

@@ -12,8 +12,8 @@
                 </div>
             @endforeach
         </div>
-        <x-common.paginator pageArg="page" :totalPages="$paginator->getTotalPages()" :currentPage="$paginator->getCurrentPage()"
-            baseUrl="{{ route('posts.index') }}"></x-paginator>
+        <x-common.paginator pageArg="page" :totalPages="$paginator->getTotalPages()" :currentPage="$paginator->getCurrentPage()" baseUrl="{{ route('posts.index') }}"
+            :emptyMessage="'No stories available'"></x-paginator>
     </div>
 
 </x-layout>

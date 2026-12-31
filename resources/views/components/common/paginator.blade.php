@@ -3,8 +3,8 @@
         <ul class="paginator__list">
             @if ($currentPage > 1)
                 <li>
-                    <a href="{{ url()->query($baseUrl, array_merge(request()->query(), [$pageArg => $previousPage()])) }}" class="paginator__link"
-                        aria-label="Previous page">
+                    <a href="{{ url()->query($baseUrl, array_merge(request()->query(), [$pageArg => $previousPage()])) }}"
+                        class="paginator__link" aria-label="Previous page">
                         <i data-feather="chevron-left" aria-hidden="true"></i>
                     </a>
                 </li>
@@ -28,8 +28,8 @@
 
             @if ($currentPage < $totalPages)
                 <li>
-                    <a href="{{ url()->query($baseUrl, array_merge(request()->query(), [$pageArg => $nextPage()])) }}" class="paginator__link"
-                        aria-label="Next page">
+                    <a href="{{ url()->query($baseUrl, array_merge(request()->query(), [$pageArg => $nextPage()])) }}"
+                        class="paginator__link" aria-label="Next page">
                         <i data-feather="chevron-right" aria-hidden="true"></i>
                     </a>
                 </li>
@@ -42,6 +42,6 @@
             @endif
         </ul>
     @else
-        <p class="paginator__empty">No pages available.</p>
+        <p class="paginator__empty">{{ $emptyMessage }}</p>
     @endif
 </nav>
